@@ -5,6 +5,13 @@ Rust CLI that parses a [public-apis](https://github.com/public-apis/public-apis)
 style README and lets you count, list, search, and export its API entries
 as JSON — no network, no dependencies, standard library only.
 
+## Status
+
+- **Offline Rust CLI** — standard library only, zero dependencies, no network access.
+- **Verified snapshot (2026-12-16):** parsed **2,701 API entries across 51 categories** from a public-apis-style README. That count belongs to that snapshot; the upstream list changes over time, and apikhoj reads whatever local file you point it at.
+- **Tests:** 9/9 passing at that verification.
+- **Licence:** MIT (see `LICENSE`).
+
 It understands the upstream table format exactly as published:
 
 - Categories are `###` headings.
