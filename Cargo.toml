@@ -1,0 +1,16 @@
+[package]
+name = "apikhoj"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Fast offline search for public-apis style README tables, in Rust"
+readme = "README.md"
+repository = "https://github.com/xvibaan/apikhoj"
+rust-version = "1.70"
+keywords = ["api", "search", "cli", "parser"]
+categories = ["command-line-utilities", "parser-implementations"]
+
+[dependencies]
+
+[profile.release]
+opt-level = 3

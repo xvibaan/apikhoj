@@ -1,0 +1,7 @@
+/target
+apis.json
+*.json.out
+public-apis/
+.env
+.env.*
+!.env.example

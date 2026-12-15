@@ -1,0 +1,80 @@
+# apikhoj
+
+**apikhoj** (API + *khoj*, Hindi for "search") is a small, fast, offline
+Rust CLI that parses a [public-apis](https://github.com/public-apis/public-apis)
+style README and lets you count, list, search, and export its API entries
+as JSON — no network, no dependencies, standard library only.
+
+It understands the upstream table format exactly as published:
+
+- Categories are `###` headings.
+- Each category holds a 5-column table:
+  `API | Description | Auth | HTTPS | CORS`
+- Header and rows work with or without a leading `|`.
+- A `|` inside a description is kept; the last three cells stay
+  Auth / HTTPS / CORS.
+- Sponsored and MCP-server tables (different formats) are skipped.
+
+## Install
+
+Requires Rust 1.70 or newer (declared as `rust-version` in
+`Cargo.toml`); zero dependencies, so builds work offline after the
+toolchain is installed.
+
+```sh
+cargo install --git https://github.com/xvibaan/apikhoj
+# or, from a local clone:
+git clone https://github.com/xvibaan/apikhoj
+cd apikhoj
+cargo build --release   # binary: target/release/apikhoj
+```
+
+## Usage
+
+Point it at a local copy of the upstream README:
+
+```sh
+git clone https://github.com/public-apis/public-apis
+cargo run --release -- public-apis/README.md count
+cargo run --release -- public-apis/README.md categories
+cargo run --release -- public-apis/README.md list
+cargo run --release -- public-apis/README.md search weather
+cargo run --release -- public-apis/README.md json > apis.json
+```
+
+Commands:
+
+| Command | Output |
+|---|---|
+| `count` | Total number of API entries |
+| `categories` | Each category with its entry count |
+| `list` | Every entry: `[Category] Name — Description (URL)` |
+| `search TERM` | Entries whose name, description, or category match `TERM` (case-insensitive) |
+| `json` | All entries as JSON: category, name, url, description, auth, https, cors |
+
+Try it on the bundled dummy sample (invented entries, format only):
+
+```sh
+cargo run -- sample.md count        # 3
+cargo run -- sample.md search rain  # [Weather] DummyRain — Rain forecast dummy
+```
+
+## Build and test
+
+```sh
+cargo test --offline
+cargo build --release
+```
+
+Zero dependencies, so builds work fully offline.
+
+## Provenance and licence
+
+This is an original implementation written for the HOST AI project.
+No upstream code or data is copied into this repository; the sample
+entries are invented. The upstream
+[public-apis](https://github.com/public-apis/public-apis) list is
+MIT licensed (default branch `master`); if you redistribute its data,
+keep its MIT notice with it. See `NOTICES.md`.
+
+Licensed under the MIT License — see `LICENSE`.
