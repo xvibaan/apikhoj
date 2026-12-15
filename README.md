@@ -1,4 +1,4 @@
-# apikhoj
+# apikhoj — Offline Rust CLI to Search 2,700+ Public APIs
 
 **apikhoj** (API + *khoj*, Hindi for "search") is a small, fast, offline
 Rust CLI that parses a [public-apis](https://github.com/public-apis/public-apis)
@@ -85,3 +85,15 @@ MIT licensed (default branch `master`); if you redistribute its data,
 keep its MIT notice with it. See `NOTICES.md`.
 
 Licensed under the MIT License — see `LICENSE`.
+
+
+## More open-source projects by ViBAAN
+
+- [HostCode](https://github.com/xvibaan/hostcode) — native Rust code editor, no Electron, zero telemetry
+- [HostNavik](https://github.com/xvibaan/hostnavik) — Rust headless AI browser without Chromium
+- [sansgloss](https://github.com/xvibaan/sansgloss) — Rust scanner for AI-generated-looking UI
+- [kerfwell](https://github.com/xvibaan/kerfwell) — design-polish skill + Rust UI checker
+- [RozgarAI](https://github.com/xvibaan/rozgarai) — self-earning agent experiment, paper mode only
+- [HOST AI Hinglish Model](https://github.com/xvibaan/host-ai-hinglish-model) — small offline Hinglish LLM experiment
+
+Built in the open as part of HOST AI. Honest status over hype: if a project is staging, paper-mode, or not production-ready, its README says so.
